@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invoice Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="a.css">
+  <meta name="color-scheme" content="light">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g)" />
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#7C3AED"/>
+              <stop offset="1" stop-color="#06B6D4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <h1>Invoice Maker</h1>
+          <small>Beautiful invoices, instantly.</small>
+        </div>
+      </div>
+      <div class="top-actions no-print">
+        <button class="btn ghost" id="updateBtn">Update Preview</button>
+        <button class="btn primary" id="printBtn">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <form class="panel form-panel no-print" id="invoiceForm" onsubmit="return false;">
+        <section class="section company">
+          <h2>Company</h2>
+          <input id="companyName" placeholder="Company name" />
+          <textarea id="companyAddress" placeholder="Company address" rows="2"></textarea>
+        </section>
+
+        <section class="section meta">
+          <div class="meta-row">
+            <label>Invoice #<input id="invoiceNumber" placeholder="INV-0001"></input></label>
+            <label>Date<input id="invoiceDate" type="date"></input></label>
+          </div>
+        </section>
+
+        <section class="section contacts">
+          <label>Bill To<textarea id="billTo" placeholder="Name / Address" rows="2"></textarea></label>
+          <label>Ship To<textarea id="shipTo" placeholder="Name / Address" rows="2"></textarea></label>
+          <label>Customer Mobile<input id="customerPhone" placeholder="Mobile number"></input></label>
+        </section>
+
+        <section class="section items">
+          <h2>Items</h2>
+          <div class="items-header">
+            <div class="col desc">Description</div>
+            <div class="col qty">Qty</div>
+            <div class="col price">Price</div>
+            <div class="col gst">GST %</div>
+            <div class="col total">Total</div>
+            <div class="col action"></div>
+          </div>
+          <div id="items" class="items-list"></div>
+          <div class="items-actions">
+            <button type="button" class="btn add" id="addItemBtn">+ Add item</button>
+          </div>
+        </section>
+
+        <section class="section calc">
+          <label>Discount <input id="discount" type="number" value="0"></label>
+          <label>Adjust (rounding) <input id="adjust" type="number" value="0"></label>
+        </section>
+
+        <div class="form-footer no-print">
+          <button type="button" class="btn secondary" id="resetBtn">Reset</button>
+          <button type="button" class="btn" id="saveBtn">Save (local)</button>
+        </div>
+      </form>
+
+      <section class="panel preview-panel" id="invoicePreview">
+        <div class="invoice-card" id="previewCard">
+          <div class="invoice-header">
+            <div class="from">
+              <h3 id="pCompanyName">Company Name</h3>
+              <div id="pCompanyAddress" class="muted">Address line</div>
+            </div>
+            <div class="meta">
+              <div class="meta-row"><strong>Invoice</strong></div>
+              <div class="meta-row">#<span id="pInvoiceNumber"></span></div>
+              <div class="meta-row"><span id="pInvoiceDate"></span></div>
+            </div>
+          </div>
+
+          <div class="addresses">
+            <div class="bill">
+              <strong>Bill To</strong>
+              <div id="pBillTo" class="muted"></div>
+            </div>
+            <div class="ship">
+              <strong>Ship To</strong>
+              <div id="pShipTo" class="muted"></div>
+            </div>
+            <div class="phone">
+              <strong>Customer</strong>
+              <div id="pPhone" class="muted"></div>
+            </div>
+          </div>
+
+          <div class="preview-items">
+            <div class="preview-row header">
+              <div class="col idx">#</div>
+              <div class="col desc">Description</div>
+              <div class="col qty">Qty</div>
+              <div class="col price">Price</div>
+              <div class="col gst">GST</div>
+              <div class="col total">Total</div>
+            </div>
+            <div id="pItems"></div>
+          </div>
+
+          <div class="totals">
+            <div class="line"><span>Subtotal</span><span id="pSubtotal">₹0.00</span></div>
+            <div class="line"><span>Total GST</span><span id="pTotalGST">₹0.00</span></div>
+            <div class="line"><span>Discount</span><span id="pDiscount">₹0.00</span></div>
+            <div class="line grand"><span>Grand Total</span><span id="pGrandTotal">₹0.00</span></div>
+          </div>
+
+          <footer class="invoice-footer">
+            <small>Thank you for your business.</small>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <small>Designed with ❤ by Suraj</small>
+    </footer>
+  </div>
+
+  <script src="a.js"></script>
+</body>
+</html>

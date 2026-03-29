@@ -1,0 +1,135 @@
+:root{
+    --bg-1: #f7fbff;
+    --accent-1: #7C3AED;
+    --accent-2: #06B6D4;
+    --muted: #6b7280;
+    --card-bg: rgba(255,255,255,0.75);
+    --glass: rgba(255,255,255,0.12);
+    --max-width: 1200px;
+    --fs-base: 15px;
+    --fs-sm: 13px;
+    --fs-lg: 18px;
+    --gap: 12px;
+}
+
+*{box-sizing: border-box}
+html,body{height:100%}
+body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin:0;
+    font-size:var(--fs-base);
+    line-height:1.45;
+    background: radial-gradient(1200px 500px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                            radial-gradient(800px 400px at 90% 90%, rgba(6,182,212,0.08), transparent),
+                            linear-gradient(180deg, #f7fbff 0%, #f0f7ff 100%);
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.app{max-width:var(--max-width);margin:calc(var(--gap) * 2) auto;padding:calc(var(--gap) + 8px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand .logo{border-radius:8px;box-shadow:0 6px 18px rgba(12,18,40,0.08)}
+.brand-text h1{font-size:18px;margin:0}
+.brand-text small{color:var(--muted)}
+
+.main-grid{display:grid;grid-template-columns:360px 1fr;gap:var(--gap)}
+
+.panel{border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.82));box-shadow:0 10px 30px rgba(12,18,40,0.06);border:1px solid rgba(15,23,42,0.04)}
+
+.form-panel{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(246,250,255,0.88));}
+
+.preview-panel{display:flex;align-items:flex-start;justify-content:center;background:transparent;padding:12px}
+
+h2{margin:0 0 10px 0;font-size:14px}
+
+input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);background:white;font-size:var(--fs-base)}
+textarea{resize:vertical}
+
+.meta-row{display:flex;gap:12px}
+.meta-row label{flex:1}
+
+.items-header{display:grid;grid-template-columns:minmax(140px,1fr) 72px 100px 82px 110px 38px;gap:8px;padding:8px 6px;color:var(--muted);font-weight:600}
+.items-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-height:360px;overflow-y:auto;padding-right:6px}
+.item-row{display:grid;grid-template-columns:minmax(140px,1fr) 72px 100px 82px 110px 38px;gap:8px;padding:8px;border-radius:10px;background:linear-gradient(180deg, rgba(250,250,255,0.9), rgba(246,246,255,0.95));border:1px solid rgba(12,18,40,0.03);align-items:center;min-width:0}
+.item-row input{padding:8px;min-width:0}
+.item-row textarea.i-desc{padding:8px;min-width:0;resize:vertical;min-height:40px;line-height:1.2;font-family:inherit}
+.item-row .remove{background:transparent;border:0;color:var(--muted);cursor:pointer;font-weight:700}
+
+/* Keep items area scrollable when widths exceed the form column */
+.section.items{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+
+/* Ensure header/rows have a sensible minimum width so layout doesn't break, but allow inner items to shrink */
+.items-header, .item-row{min-width:560px}
+.items-header .col, .item-row > *{min-width:0}
+
+/* Reduce preview min-width so both columns fit better on narrower viewports */
+.preview-panel .invoice-card{min-width:480px;max-width:760px}
+
+/* numeric alignment for inputs and preview columns */
+.item-row .i-qty, .item-row .i-price, .item-row .i-gst{ text-align:right }
+.items-header .qty, .items-header .price, .items-header .gst, .items-header .total{ text-align:right }
+.preview-row .qty, .preview-row .price, .preview-row .gst, .preview-row .total{ text-align:right }
+.line-total{ text-align:right; font-weight:700; min-width:0 }
+.preview-row .col{ font-size:var(--fs-sm) }
+.preview-row .gst{ white-space:normal; overflow-wrap:anywhere; word-break:break-word }
+.preview-row .desc, .item-row .i-desc{ white-space:normal; word-break:break-word; overflow-wrap:break-word }
+
+.items-actions{margin-top:10px}
+.btn{padding:10px 14px;border-radius:10px;border:0;background:#eef2ff;color:#0f172a;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white}
+.btn.ghost{background:transparent;border:1px solid rgba(15,23,42,0.06)}
+.btn.add{background:linear-gradient(90deg, rgba(124,58,237,0.08), rgba(6,182,212,0.06));color:var(--accent-1);}
+.btn.secondary{background:#f3f4f6;color:#111827}
+
+.preview-panel{display:flex;align-items:flex-start;justify-content:center;background:transparent;padding:12px;overflow-x:auto}
+.preview-panel .invoice-card{width:100%;max-width:800px;min-width:560px;background:linear-gradient(180deg,#ffffff,#fbfbff);border-radius:14px;padding:18px;border:1px solid rgba(12,18,40,0.06);box-shadow:0 18px 40px rgba(12,18,40,0.08)}
+.invoice-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.invoice-header .from h3{margin:0}
+.invoice-header .muted{color:var(--muted);margin-top:6px}
+.addresses{display:flex;gap:12px;margin-bottom:12px}
+.addresses > div{flex:1}
+
+.preview-items{border-top:1px solid rgba(12,18,40,0.04);padding-top:12px;margin-top:8px}
+.preview-row{display:grid;grid-template-columns:48px minmax(160px,1fr) 72px 110px 92px 120px;gap:8px;padding:8px 6px;align-items:center;min-width:0}
+.preview-row.header{font-weight:700;color:var(--muted);background:transparent}
+.preview-row .col{padding:4px;min-width:0}
+.preview-row .desc,.item-row .i-desc{white-space:normal;word-break:break-word;overflow-wrap:break-word}
+
+.totals{margin-top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.totals .line{width:100%;display:flex;justify-content:space-between;padding:8px 6px;border-radius:8px}
+.totals .grand{font-size:18px;font-weight:800}
+
+.invoice-footer{margin-top:14px;color:var(--muted)}
+
+.site-footer{text-align:center;margin-top:14px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width: 980px){
+    .main-grid{grid-template-columns:1fr}
+    .items-header,.item-row{grid-template-columns:minmax(120px,1fr) 60px 90px 70px 90px 32px}
+    .preview-row{grid-template-columns:36px minmax(120px,1fr) 50px 90px 64px 84px}
+    .topbar{flex-wrap:wrap}
+    .items-list{max-height:260px}
+    body{font-size:14px}
+    .panel{padding:12px}
+    .preview-panel .invoice-card{padding:14px}
+}
+
+@media (max-width: 600px){
+    :root{ --fs-base:14px; --fs-sm:12px }
+    .main-grid{gap:8px}
+    .brand-text h1{font-size:16px}
+}
+
+/* ensure flex children can shrink where needed */
+.meta-row input,.meta-row textarea,.meta-row select{min-width:0}
+
+/* Print rules */
+@media print{
+    .no-print{display:none !important}
+    body{background:none !important}
+    .invoice-card{box-shadow:none;border:0;padding:0}
+    .app{margin:0}
+}
